@@ -25,12 +25,18 @@ Setting `DatabaseBackup.connection`, you can choose which database connection yo
 For more information about database connections, please refer to the 
 [Cookbook](http://book.cakephp.org/3.0/en/orm/database-basics.html#configuration).
 
-
 **`DatabaseBackup.mailSender`**
 
     Configure::write('DatabaseBackup.mailSender', 'sender@example.it');
 
 Setting `DatabaseBackup.mailSender`, you can choose the email address that will be the sender when you send the backup files via email.
+
+**`DatabaseBackup.redirectStderrToDevNull`**  
+_(from 2.1.1 version)_
+
+    Configure::write('DatabaseBackup.redirectStderrToDevNull', true);
+
+Setting `DatabaseBackup.redirectStderrToDevNull`, you can choose if you want to redirects stderr to `/dev/null`. This suppresses the output of executed commands
 
 **`DatabaseBackup.target`**
 
