@@ -15,7 +15,8 @@ For more information on how to configure your application, see the [Cookbook](ht
     Configure::write('DatabaseBackup.chmod', 0664);
     
 Setting `DatabaseBackup.chmod`, you can choose the permissions that will be applied to new backup files.  
-Note that you must set an octal value. For more information, please refer to the [PHP manual](http://php.net/manual/en/function.chmod.php).
+Note that you must set an octal value. For more information, please refer to the [PHP manual](http://php.net/manual/en/function.chmod.php).  
+Note that this works only on Unix systems.
 
 **`DatabaseBackup.connection`**
 
