@@ -33,7 +33,7 @@ So, these are the new available commands:
 
 
 * [Subcommands](#subcommands)
-   * [delete_all](#deleteAll)
+   * [delete_all](#delete_all)
    * [index](#index)
    * [export](#export)
    * [import](#import)
@@ -43,7 +43,7 @@ So, these are the new available commands:
 ***
 
 # Subcommands
-## `deleteAll`
+## `delete_all`
 Deletes all database backups.
 
 **Usage:**
