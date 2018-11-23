@@ -3,8 +3,37 @@ For help on shell, run it with the option `--help`:
 
     $ bin/cake backup -h
 
+***
+
+    Usage:
+    cake backup [subcommand] [-h] [-q] [-v]
+    
+    Subcommands:
+    
+    delete_all  Cancella tutti i backup del database
+    export      Esporta un backup del database
+    import      Importa un backup del database
+    index       Elenca i backup del database
+    rotate      Ruota i backup
+    send        Invia un backup del database tramite mail
+
+
+**NOTE**: ***starting from the `2.6` version***, the `BackupShell` class has been replaced by a group of consolle commands. Every previous subcommand is now a self-contained `Command` class.
+
+So, these are the new available commands:
+
+    Available Commands:
+
+    - database_backup.delete_all
+    - database_backup.export
+    - database_backup.import
+    - database_backup.index
+    - database_backup.rotate
+    - database_backup.send
+
+
 * [Subcommands](#subcommands)
-   * [deleteAll](#deleteAll)
+   * [delete_all](#deleteAll)
    * [index](#index)
    * [export](#export)
    * [import](#import)
@@ -19,7 +48,7 @@ Deletes all database backups.
 
 **Usage:**
 
-    cake database_backup.backup deleteAll [-h] [-q] [-v]
+    cake database_backup.backup delete_all [-h] [-q] [-v]
 
 ## `index`
 Lists database backups.
