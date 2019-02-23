@@ -1,36 +1,39 @@
 `BackupShell` is a shell to handle database backups.  
 For help on shell, run it with the option `--help`:
 
-    $ bin/cake backup -h
+```bash
+$ bin/cake backup -h
+```
 
 ***
 
-    Usage:
-    cake backup [subcommand] [-h] [-q] [-v]
+```
+Usage:
+cake backup [subcommand] [-h] [-q] [-v]
     
-    Subcommands:
+Subcommands:
     
-    delete_all  Cancella tutti i backup del database
-    export      Esporta un backup del database
-    import      Importa un backup del database
-    index       Elenca i backup del database
-    rotate      Ruota i backup
-    send        Invia un backup del database tramite mail
+delete_all  Deletes all database backups
+export      Exports a database backup
+import      Imports a database backup
+index       Lists database backups
+rotate      Rotates backups
+send        Send a database backup via mail
+```
 
-
-**NOTE**: ***starting from the `2.6` version***, the `BackupShell` class has been replaced by a group of consolle commands. Every previous subcommand is now a self-contained `Command` class.
-
+**NOTE**: ***starting from the `2.6` version***, the `BackupShell` class has been replaced by a group of console commands. Every previous subcommand is now a self-contained `Command` class.  
 So, these are the new available commands:
 
-    Available Commands:
+```
+Available Commands:
 
-    - database_backup.delete_all
-    - database_backup.export
-    - database_backup.import
-    - database_backup.index
-    - database_backup.rotate
-    - database_backup.send
-
+- database_backup.delete_all
+- database_backup.export
+- database_backup.import
+- database_backup.index
+- database_backup.rotate
+- database_backup.send
+```
 
 * [Subcommands](#subcommands)
    * [delete_all](#delete_all)
@@ -47,27 +50,30 @@ So, these are the new available commands:
 Deletes all database backups.
 
 **Usage:**
-
-    cake database_backup.backup delete_all [-h] [-q] [-v]
+```
+cake database_backup.backup delete_all [-h] [-q] [-v]
+```
 
 ## `index`
 Lists database backups.
 
 **Usage:**
-
-    cake database_backup.backup index [-h] [-q] [-v]
+```
+cake database_backup.backup index [-h] [-q] [-v]
+```
 
 **Example:**
+```
+$ bin/cake backup index
 
-    $ bin/cake backup index
-
-    Backup files found: 2
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
-    | Filename                                  | Extension | Compression | Size      | Datetime        |
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
-    | backup_mirkopagliai_20161113110419.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 11:04 |
-    | backup_mirkopagliai_20161113110414.sql    | sql       | none        | 150,93 KB | 13/11/16, 11:04 |
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
+Backup files found: 2
++-------------------------------------------+-----------+-------------+-----------+-----------------+
+| Filename                                  | Extension | Compression | Size      | Datetime        |
++-------------------------------------------+-----------+-------------+-----------+-----------------+
+| backup_mirkopagliai_20161113110419.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 11:04 |
+| backup_mirkopagliai_20161113110414.sql    | sql       | none        | 150,93 KB | 13/11/16, 11:04 |
++-------------------------------------------+-----------+-------------+-----------+-----------------+
+```
 
 ***
 
@@ -75,29 +81,31 @@ Lists database backups.
 Exports a database backup.
 
 **Usage:**
-
-    cake database_backup.backup export [options]
+```
+cake database_backup.backup export [options]
+```
 
 **Options:**
-
-    --compression, -c  Compression type. By default, no compression will be
-                    used (choices: gzip|bzip2|none)
-    --filename, -f     Filename. It can be an absolute path and may contain
-                    patterns. The compression type will be automatically
-                    setted
-    --rotate, -r       Rotates backups. You have to indicate the number of
-                    backups you want to keep. So, it will delete all
-                    backups that are older. By default, no backup will be
-                    deleted
-    --send, -s         Sends the backup file via email. You have to indicate
-                   the recipient's email address
-
+```
+--compression, -c  Compression type. By default, no compression will be
+                used (choices: gzip|bzip2|none)
+--filename, -f     Filename. It can be an absolute path and may contain
+                patterns. The compression type will be automatically
+                setted
+--rotate, -r       Rotates backups. You have to indicate the number of
+                backups you want to keep. So, it will delete all
+                backups that are older. By default, no backup will be
+                deleted
+--send, -s         Sends the backup file via email. You have to indicate
+               the recipient's email address
+```
 
 **Example:**
+```
+$ bin/cake backup export -c gzip
 
-    $ bin/cake backup export -c gzip
-
-    Backup `backups/backup_mirkopagliai_20161113165059.sql.gz` has been exported
+Backup `backups/backup_mirkopagliai_20161113165059.sql.gz` has been exported
+```
 
 ***
 
@@ -105,29 +113,31 @@ Exports a database backup.
 Imports a database backup.
 
 **Usage:**
-
-    cake database_backup.backup import [-h] [-q] [-v] <filename>
+```
+cake database_backup.backup import [-h] [-q] [-v] <filename>
+```
 
 **Arguments:**
-
-    filename  Filename. It can be an absolute path
+```
+filename  Filename. It can be an absolute path
+```
 
 **Example:**
+```
+$ bin/cake backup index
 
-    $ bin/cake backup index
+Backup files found: 3
++-------------------------------------------+-----------+-------------+-----------+-----------------+
+| Filename                                  | Extension | Compression | Size      | Datetime        |
++-------------------------------------------+-----------+-------------+-----------+-----------------+
+| backup_mirkopagliai_20161113165059.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 16:50 |
+| backup_mirkopagliai_20161113110419.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 11:04 |
+| backup_mirkopagliai_20161113110414.sql    | sql       | none        | 150,93 KB | 13/11/16, 11:04 |
++-------------------------------------------+-----------+-------------+-----------+-----------------+
 
-    Backup files found: 3
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
-    | Filename                                  | Extension | Compression | Size      | Datetime        |
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
-    | backup_mirkopagliai_20161113165059.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 16:50 |
-    | backup_mirkopagliai_20161113110419.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 11:04 |
-    | backup_mirkopagliai_20161113110414.sql    | sql       | none        | 150,93 KB | 13/11/16, 11:04 |
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
-
-    $ bin/cake backup import backup_mirkopagliai_20161113165059.sql.gz
-
-    Backup `backups/backup_mirkopagliai_20161113165059.sql.gz` has been imported
+$ bin/cake backup import backup_mirkopagliai_20161113165059.sql.gz
+Backup `backups/backup_mirkopagliai_20161113165059.sql.gz` has been imported
+```
 
 ***
 
@@ -135,30 +145,32 @@ Imports a database backup.
 Rotates backups.
 
 **Usage:**
-
-    cake database_backup.backup rotate [-h] [-q] [-v] <keep>
+```
+cake database_backup.backup rotate [-h] [-q] [-v] <keep>
+```
 
 **Arguments:**
-
-    keep  Number of backups you want to keep. So, it will delete all backups
-        that are older
+```
+keep  Number of backups you want to keep. So, it will delete all backups
+    that are older
+```
 
 **Example:**
+```
+$ bin/cake backup index
 
-    $ bin/cake backup index
+Backup files found: 3
++-------------------------------------------+-----------+-------------+-----------+-----------------+
+| Filename                                  | Extension | Compression | Size      | Datetime        |
++-------------------------------------------+-----------+-------------+-----------+-----------------+
+| backup_mirkopagliai_20161113165059.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 16:50 |
+| backup_mirkopagliai_20161113110419.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 11:04 |
+| backup_mirkopagliai_20161113110414.sql    | sql       | none        | 150,93 KB | 13/11/16, 11:04 |
++-------------------------------------------+-----------+-------------+-----------+-----------------+
 
-    Backup files found: 3
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
-    | Filename                                  | Extension | Compression | Size      | Datetime        |
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
-    | backup_mirkopagliai_20161113165059.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 16:50 |
-    | backup_mirkopagliai_20161113110419.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 11:04 |
-    | backup_mirkopagliai_20161113110414.sql    | sql       | none        | 150,93 KB | 13/11/16, 11:04 |
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
-
-    $ bin/cake backup rotate 1
-
-    Deleted backup files: 2
+$ bin/cake backup rotate 1
+Deleted backup files: 2
+````
 
 ***
 
@@ -166,27 +178,29 @@ Rotates backups.
 Sends a backup file via email.
 
 **Usage:**
-
-    cake database_backup.backup send [-h] [-q] [-v] <filename> <recipient>
+```
+cake database_backup.backup send [-h] [-q] [-v] <filename> <recipient>
+```
 
 **Arguments:**
-
-    filename  Filename. It can be an absolute path
-    recipient  Recipient's email address
+```
+filename  Filename. It can be an absolute path
+recipient  Recipient's email address
+```
 
 **Example:**
+```
+$ bin/cake backup index
 
-    $ bin/cake backup index
+Backup files found: 3
++-------------------------------------------+-----------+-------------+-----------+-----------------+
+| Filename                                  | Extension | Compression | Size      | Datetime        |
++-------------------------------------------+-----------+-------------+-----------+-----------------+
+| backup_mirkopagliai_20161113165059.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 16:50 |
+| backup_mirkopagliai_20161113110419.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 11:04 |
+| backup_mirkopagliai_20161113110414.sql    | sql       | none        | 150,93 KB | 13/11/16, 11:04 |
++-------------------------------------------+-----------+-------------+-----------+-----------------+
 
-    Backup files found: 3
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
-    | Filename                                  | Extension | Compression | Size      | Datetime        |
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
-    | backup_mirkopagliai_20161113165059.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 16:50 |
-    | backup_mirkopagliai_20161113110419.sql.gz | sql.gz    | gzip        | 51,05 KB  | 13/11/16, 11:04 |
-    | backup_mirkopagliai_20161113110414.sql    | sql       | none        | 150,93 KB | 13/11/16, 11:04 |
-    +-------------------------------------------+-----------+-------------+-----------+-----------------+
-
-    $ bin/cake backup send backup_mirkopagliai_20161113110414.sql mymail@example.com
-
-    Backup `backup_mirkopagliai_20161113110414.sql` was sent via mail
+$ bin/cake backup send backup_mirkopagliai_20161113110414.sql mymail@example.com
+Backup `backup_mirkopagliai_20161113110414.sql` was sent via mail
+```
