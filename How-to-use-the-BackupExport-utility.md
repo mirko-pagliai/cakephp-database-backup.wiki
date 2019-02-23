@@ -1,6 +1,4 @@
-`BackupExport` is an utility to export databases.
-
-    DatabaseBackup\Utility\BackupExport
+`DatabaseBackup\Utility\BackupExport` is an utility to export databases.
 
 * [Basic operation](#basic-operation)
 * [Optional methods](#optional-methods)
@@ -19,26 +17,27 @@ To export a database, you have to follow three steps:
 **1) Instantiate the class**  
 Example:
 
-    $backup = new BackupExport();
-
+```php
+$backup = new BackupExport();
+```
 **2) Call one (or more) optional methods**  
 Example:
-
-    $backup = new BackupExport();
-    $backup->compression('gzip');
-    $backup->send('mymail@example.com');
-
+```php
+$backup = new BackupExport();
+$backup->compression('gzip');
+$backup->send('mymail@example.com');
+```
 Note that all these methods are **optional**.  
 See the [methods list](#optional-methods) below.
 
 **3) Export the database, calling the `export()` method**  
 Example:
-
-    $backup = new BackupExport();
-    $backup->compression('gzip');
-    $backup->send('mymail@example.com');
-    $filename = $backup->export();
-
+```php
+$backup = new BackupExport();
+$backup->compression('gzip');
+$backup->send('mymail@example.com');
+$filename = $backup->export();
+```
 Note that the `export()` method returns the path of the backup.  
 See [how to use the `export()` method](#export) below.
 
@@ -46,8 +45,9 @@ See [how to use the `export()` method](#export) below.
 You can call one (or more) optional methods.
 
 ## `compression()`
-    compression($compression)
-
+```php
+compression($compression)
+```
 Sets the compression.
 
 **Parameters for `compression()`**  
@@ -57,8 +57,9 @@ Compression. Supported values are `bzip2`, `gzip` and `false` (if you don't want
 ***
 
 ## `filename()`
-    filename($filename)
-
+```php
+filename($filename)
+```
 It sets the filename.  
 Note that using this method, the compression type will be automatically setted by the filename.
 
@@ -71,8 +72,9 @@ Patterns are `{$DATABASE}` (database name), `{$DATETIME}` (datetime), `{$HOSTNAM
 ***
 
 ## `rotate()`
-    rotate($rotate)
-
+```php
+rotate($rotate)
+```
 It sets the number of backups you want to keep. So, it will delete all backups that are older.  
 See also [BackupManager::rotate()](https://github.com/mirko-pagliai/cakephp-database-backup/wiki/How-to-uses-the-BackupManager-utility#rotate).
 
@@ -83,8 +85,9 @@ Number of backups you want to keep.
 ***
 
 ## `send()`
-    send($recipient)
-
+```php
+send($recipient)
+```
 It sets the recipient's email address to send the backup file via mail.
 
 **Parameters for `send()`**  
@@ -94,6 +97,7 @@ Recipient's email address or `false` to disable.
 *** 
 # Export the database
 ## `export()`
-    export()
-
+```php
+export()
+```
 It exports the database and returns its path.
