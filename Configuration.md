@@ -11,38 +11,38 @@ For more information on how to configure your application, see the [Cookbook](ht
 
 # Configuration values
 **`DatabaseBackup.chmod`**
-
-    Configure::write('DatabaseBackup.chmod', 0664);
-    
+```php
+Configure::write('DatabaseBackup.chmod', 0664);
+```    
 Setting `DatabaseBackup.chmod`, you can choose the permissions that will be applied to new backup files.  
 Note that you must set an octal value. For more information, please refer to the [PHP manual](http://php.net/manual/en/function.chmod.php).  
 Note that this works only on Unix systems.
 
 **`DatabaseBackup.connection`**
-
-    Configure::write('DatabaseBackup.connection', 'default');
-    
+```php
+Configure::write('DatabaseBackup.connection', 'default');
+```
 Setting `DatabaseBackup.connection`, you can choose which database connection you want to use.  
 For more information about database connections, please refer to the 
 [Cookbook](http://book.cakephp.org/3.0/en/orm/database-basics.html#configuration).
 
 **`DatabaseBackup.mailSender`**
-
-    Configure::write('DatabaseBackup.mailSender', 'sender@example.it');
-
+```php
+Configure::write('DatabaseBackup.mailSender', 'sender@example.it');
+```
 Setting `DatabaseBackup.mailSender`, you can choose the email address that will be the sender when you send the backup files via email.
 
 **`DatabaseBackup.redirectStderrToDevNull`**  
 _(from 2.1.1 version)_
-
-    Configure::write('DatabaseBackup.redirectStderrToDevNull', true);
-
+```php
+Configure::write('DatabaseBackup.redirectStderrToDevNull', true);
+```
 Setting `DatabaseBackup.redirectStderrToDevNull`, you can choose if you want to redirects stderr to `/dev/null`. This suppresses the output of executed commands
 
 **`DatabaseBackup.target`**
-
-    Configure::write('DatabaseBackup.target', ROOT . DS . 'backups');
-    
+```php
+Configure::write('DatabaseBackup.target', ROOT . DS . 'backups');
+```    
 Setting `DatabaseBackup.target`, you can use another directory where the plugin will save backup files.
 
 ## Binaries
@@ -57,7 +57,7 @@ By default, all binaries will be detected automatically, using the Unix `which` 
 If a binary is not found or if you want to set a different path for the bynary, you can use these configuration values.
 
 Just an example:
-
-    Configure::write('DatabaseBackup.bin.bzip2', '/full/path/to/bzip2');
-
+```php
+Configure::write('DatabaseBackup.bin.bzip2', '/full/path/to/bzip2');
+```
 The same applies to all other binaries, just change the binary name shown in the example.
