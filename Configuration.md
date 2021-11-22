@@ -32,12 +32,12 @@ Configure::write('DatabaseBackup.mailSender', 'sender@example.it');
 ```
 Setting `DatabaseBackup.mailSender`, you can choose the email address that will be the sender when you send the backup files via email.
 
-**`DatabaseBackup.redirectStderrToDevNull`**  
-_(from 2.1.1 version)_
+**~~`DatabaseBackup.redirectStderrToDevNull`~~**  
+~~_(from 2.1.1 version. Removed as of version 2.9.0)_~~
 ```php
 Configure::write('DatabaseBackup.redirectStderrToDevNull', true);
 ```
-Setting `DatabaseBackup.redirectStderrToDevNull`, you can choose if you want to redirects stderr to `/dev/null`. This suppresses the output of executed commands
+~~Setting `DatabaseBackup.redirectStderrToDevNull`, you can choose if you want to redirects stderr to `/dev/null`. This suppresses the output of executed commands.~~
 
 **`DatabaseBackup.target`**
 ```php
@@ -53,7 +53,7 @@ The plugin uses several binary files:
 * `mysqldump`
 * `sqlite3`
 
-By default, all binaries will be detected automatically, using the Unix `which` command.  
+By default, all binaries will be detected automatically.
 If a binary is not found or if you want to set a different path for the bynary, you can use these configuration values.
 
 Just an example:
