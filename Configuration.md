@@ -4,8 +4,9 @@ For example, you can do this at the bottom of the file `APP/config/app.php` of y
 If you want to send backup files by email, remember to set up your application correctly so that it can send emails.  
 For more information on how to configure your application, see the [Cookbook](https://book.cakephp.org/3.0/en/core-libraries/email.html#configuring-transports).
 
-* [Configuration values](#configuration-values)
-   * [Binaries](#binaries)
+- [Configuration values](#configuration-values)
+  * [Binaries](#binaries)
+  * [Customize export/import commands](#customize-export-import-commands)
 
 ***
 
@@ -61,3 +62,20 @@ Just an example:
 Configure::write('DatabaseBackup.bin.bzip2', '/full/path/to/bzip2');
 ```
 The same applies to all other binaries, just change the binary name shown in the example.
+
+## Customize export/import commands
+_(from 2.10.0 version)_
+
+By default, commands (to export/imports backups) are executed with generic options that are valid for almost all environments. 
+However, in some particular environments or conditions it may be necessary to execute commands with particular options.
+
+The default commands are defined in the [bootstrap file](https://github.com/mirko-pagliai/cakephp-database-backup/blob/master/config/bootstrap.php#L60) and placeholders (such as `{{BINARY}}` or `{{DB_HOST}}`) are replaced and escaped before the command is executed.
+
+It is therefore possible to use custom commands by acting on the configuration, before loading the plugin.
+
+An example: suppose you want to run the command to export mysql databases with the `--column-statistics=0` option. Then in the bootstrap of your application:
+```php
+Configure::write('DatabaseBackup.mysql.export', '{{BINARY}} --defaults-file={{AUTH_FILE}} {{DB_NAME}} --column-statistics=0');
+```
+
+However, remember that some values should be escaped and that incorrect customization of the commands could make the plugin unusable or otherwise cause unwanted effects.
