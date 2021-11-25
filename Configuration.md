@@ -6,7 +6,7 @@ For more information on how to configure your application, see the [Cookbook](ht
 
 - [Configuration values](#configuration-values)
   * [Binaries](#binaries)
-  * [Customize export/import commands](#customize-export-import-commands)
+  * [Customize export/import commands](#customize-exportimport-commands)
 
 ***
 
