@@ -6,7 +6,7 @@ Please refer to:
 
 Example.  
 
-    0 3 * * 1-5 cd /var/www/mysite && bin/cake backup export --compression gzip --rotate 10 --send mymail@example.com # Backup for mysite
+    0 3 * * 1-5 cd /var/www/mysite && bin/cake database_backup.export --compression gzip --rotate 10 --send mymail@example.com # Backup for mysite
 
 * the backup runs every day from Monday to Friday, at 3 am;
 * the backup will be compressed with gzip;
