@@ -57,9 +57,14 @@ The plugin uses several binary files:
 By default, all binaries will be detected automatically.
 If a binary is not found or if you want to set a different path for the bynary, you can use these configuration values.
 
-Just an example:
+Just an example for UNIX:
 ```php
-Configure::write('DatabaseBackup.bin.bzip2', '/full/path/to/bzip2');
+Configure::write('DatabaseBackup.binaries.bzip2', '/full/path/to/bzip2');
+```
+And an example for Windows:
+```php
+Configure::write('DatabaseBackup.binaries.mysql', 'C:\\xampp\\mysql\\bin\\mysql.exe');
+Configure::write('DatabaseBackup.binaries.mysqldump', 'C:\\xampp\\mysql\\bin\\mysqldump.exe');
 ```
 The same applies to all other binaries, just change the binary name shown in the example.
 
