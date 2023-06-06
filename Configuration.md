@@ -1,8 +1,9 @@
+
 The plugin uses some configuration parameters and you can set them using the  `Cake\Core\Configure` class, **before** loading the plugin.  
 For example, you can do this at the bottom of the file `APP/config/app.php` of your application.
 
 If you want to send backup files by email, remember to set up your application correctly so that it can send emails.  
-For more information on how to configure your application, see the [Cookbook](https://book.cakephp.org/3.0/en/core-libraries/email.html#configuring-transports).
+For more information on how to configure your application, see the [Cookbook](https://book.cakephp.org/4/en/core-libraries/email.html#configuring-transports).
 
 - [Configuration values](#configuration-values)
   * [Binaries](#binaries)
@@ -25,13 +26,20 @@ Configure::write('DatabaseBackup.connection', 'default');
 ```
 Setting `DatabaseBackup.connection`, you can choose which database connection you want to use.  
 For more information about database connections, please refer to the 
-[Cookbook](http://book.cakephp.org/3.0/en/orm/database-basics.html#configuration).
+[Cookbook](http://book.cakephp.org/4/en/orm/database-basics.html#configuration).
 
 **`DatabaseBackup.mailSender`**
 ```php
 Configure::write('DatabaseBackup.mailSender', 'sender@example.it');
 ```
 Setting `DatabaseBackup.mailSender`, you can choose the email address that will be the sender when you send the backup files via email.
+
+**`DatabaseBackup.processTimeout`**
+_(from 2.12.0 version)_
+```php
+Configure::write('DatabaseBackup.processTimeout', 60);
+```
+Setting `DatabaseBackup.processTimeout`, you can choose the general timeout time (in seconds) for commands to be executed in the shell.
 
 **~~`DatabaseBackup.redirectStderrToDevNull`~~**  
 ~~_(from 2.1.1 version. Removed as of version 2.9.0)_~~
@@ -74,7 +82,7 @@ _(from 2.10.0 version)_
 By default, commands (to export/imports backups) are executed with generic options that are valid for almost all environments. 
 However, in some particular environments or conditions it may be necessary to execute commands with particular options.
 
-The default commands are defined in the [bootstrap file](https://github.com/mirko-pagliai/cakephp-database-backup/blob/master/config/bootstrap.php#L60) and placeholders (such as `{{BINARY}}` or `{{DB_HOST}}`) are replaced and escaped before the command is executed.
+The default commands are defined in the [bootstrap file](https://github.com/mirko-pagliai/cakephp-database-backup/blob/master/config/bootstrap.php) and placeholders (such as `{{BINARY}}` or `{{DB_HOST}}`) are replaced and escaped before the command is executed.
 
 It is therefore possible to use custom commands by acting on the configuration, before loading the plugin.
 
