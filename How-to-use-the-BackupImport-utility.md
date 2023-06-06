@@ -1,8 +1,10 @@
+
 `DatabaseBackup\Utility\BackupImport` is an utility to import databases.
 
 * [Basic operation](#basic-operation)
 * [Methods](#methods)
    * [filename()](#filename)
+   * [timeout()](#timeout)
 * [Import the database](#import-the-database)
    * [import()](#import)
 
@@ -38,7 +40,7 @@ See [how to use the `import()` method](#import) below.
 # Methods
 ## `filename()`
 ```php
-filename($filename)
+filename(string $filename)
 ```
 It sets the filename of the backup you want to import.
 
@@ -46,9 +48,20 @@ It sets the filename of the backup you want to import.
 *string $filename*  
 Filename. It can be an absolute path.
 
+## `timeout()`
+```php
+timeout(int $timeout)
+```
+Sets the timeout (in seconds) for commands to be executed in the shell.
+This is useful when working with very large databases that take a long time to export and import.
+
+**Parameters for `timeout()`**  
+*int $timeout*
+Timeout in seconds
+
 # Import the database
 ## `import()`
 ```php
 import()
 ```
-It imports the database and returns its path.
+Imports the database and returns its filename path on success or `false` if the `Backup.beforeImport` event is stopped.
