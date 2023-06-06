@@ -106,4 +106,4 @@ Timeout in seconds
 ```php
 export()
 ```
-Exports the database and returns its path.
+Exports the database and returns its filename path on success or `false` if the `Backup.beforeExport` event is stopped.
