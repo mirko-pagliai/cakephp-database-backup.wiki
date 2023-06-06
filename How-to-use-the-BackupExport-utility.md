@@ -1,3 +1,4 @@
+
 `DatabaseBackup\Utility\BackupExport` is an utility to export databases.
 
 * [Basic operation](#basic-operation)
@@ -6,6 +7,7 @@
    * [filename()](#filename)
    * [rotate()](#rotate)
    * [send()](#send)
+   * [timeout()](#timeout)
 * [Export the database](#export-the-database)
    * [export()](#export)
 
@@ -46,21 +48,19 @@ You can call one (or more) optional methods.
 
 ## `compression()`
 ```php
-compression($compression)
+compression(?string $compression)
 ```
 Sets the compression.
 
 **Parameters for `compression()`**  
-*bool|string $compression*  
-Compression. Supported values are `bzip2`, `gzip` and `false` (if you don't want to use compression).
-
-***
+*null|string $compression*  
+Compression. Supported values are `bzip2`, `gzip` and `null` (if you don't want to use compression).
 
 ## `filename()`
 ```php
-filename($filename)
+filename(string $filename)
 ```
-It sets the filename.  
+Sets the filename.  
 Note that using this method, the compression type will be automatically setted by the filename.
 
 **Parameters for `filename()`**  
@@ -69,35 +69,41 @@ Filename. It can be an absolute path and may contain patterns.
 
 Patterns are `{$DATABASE}` (database name), `{$DATETIME}` (datetime), `{$HOSTNAME}` (hostname) and `{$TIMESTAMP}` (timestamp).
 
-***
-
 ## `rotate()`
 ```php
-rotate($rotate)
+rotate(int $rotate)
 ```
-It sets the number of backups you want to keep. So, it will delete all backups that are older.  
-See also [BackupManager::rotate()](https://github.com/mirko-pagliai/cakephp-database-backup/wiki/How-to-uses-the-BackupManager-utility#rotate).
+Sets the number of backups you want to keep. So, it will delete all backups that are older.  
+See also [BackupManager::rotate()](https://github.com/mirko-pagliai/cakephp-database-backup/wiki/How-to-use-the-BackupManager-utility#send).
 
 **Parameters for `rotate()`**
 *int $rotate*  
 Number of backups you want to keep.
 
-***
-
 ## `send()`
 ```php
-send($recipient)
+send(?string $recipient = null)
 ```
-It sets the recipient's email address to send the backup file via mail.
+Sets the recipient's email address to send the backup file via mail.
 
 **Parameters for `send()`**  
-*bool|string $recipient*  
-Recipient's email address or `false` to disable.
+*null|string $recipient*  
+Recipient's email address or `null` to disable.
 
-*** 
+## `timeout()`
+```php
+timeout(int $timeout)
+```
+Sets the timeout (in seconds) for commands to be executed in the shell.
+This is useful when working with very large databases that take a long time to export and import.
+
+**Parameters for `timeout()`**  
+*int $timeout*
+Timeout in seconds
+
 # Export the database
 ## `export()`
 ```php
 export()
 ```
-It exports the database and returns its path.
+Exports the database and returns its path.
