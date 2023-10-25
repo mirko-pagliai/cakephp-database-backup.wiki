@@ -39,37 +39,37 @@ index()
 It returns a list of database backups.  
 Note that it lists only the backups in the backup directory.
 
-Backups are returned as an array of entities. Example:
+Backups are returned as a `Collection` of arrays.
+Example (calling `toArray()` method):
 
 ```php
-(int) 0 => object(Cake\ORM\Entity) {
-    'filename' => 'backup.sql.gz',
+[
+  (int) 0 => [
+    'filename' => 'backup_test_1698229269.sql.bz2',
+    'extension' => 'sql.bz2',
+    'compression' => 'bzip2',
+    'size' => (int) 3175,
+    'datetime' => object(Cake\I18n\FrozenTime) id:0 {
+      'time' => '2023-10-25 10:21:09.000000+00:00'
+      'timezone' => 'UTC'
+      'fixedNowTime' => false
+    }
+  ],
+  (int) 1 => [
+    'filename' => 'backup_test_1698229268.sql.gz',
     'extension' => 'sql.gz',
     'compression' => 'gzip',
-    'size' => (int) 433,
-    'datetime' => object(Cake\I18n\FrozenTime) {
-            'time' => '2017-06-06T13:08:53+00:00',
-            'timezone' => 'UTC',
-            'fixedNowTime' => false,
-    },
-    '[new]' => true,
-    '[accessible]' => [
-            '*' => true,
-    ],
-    '[dirty]' => [
-            'filename' => true,
-            'extension' => true,
-            'compression' => true,
-            'size' => true,
-            'datetime' => true,
-    ],
-    '[original]' => [],
-    '[virtual]' => [],
-    '[errors]' => [],
-    '[invalid]' => [],
-    '[repository]' => null,
-}
+    'size' => (int) 3725,
+    'datetime' => object(Cake\I18n\FrozenTime) id:1 {
+      'time' => '2023-10-25 10:21:08.000000+00:00'
+      'timezone' => 'UTC'
+      'fixedNowTime' => false
+    }
+  ]
+]
 ```
+Note that up until version `2.12.1`, it returned a collection of `Entities` (and not arrays)
+
 ***
 
 ## `rotate()`
