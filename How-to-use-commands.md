@@ -35,7 +35,7 @@ Lists database backups.
 
 **Usage:**
 ```
-cake database_backup.index [-h] [-q] [-v]
+cake database_backup.index [-h] [-q] [--reverse] [-v]
 ```
 
 **Example:**
