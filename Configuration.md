@@ -1,9 +1,10 @@
 
-The plugin uses some configuration parameters and you can set them using the  `Cake\Core\Configure` class, **before** loading the plugin.  
+The plugin uses some configuration parameters and you can set them using the  `\Cake\Core\Configure` class, **before** loading the plugin.
+  
 For example, you can do this at the bottom of the file `APP/config/app.php` of your application.
 
 If you want to send backup files by email, remember to set up your application correctly so that it can send emails.  
-For more information on how to configure your application, see the [Cookbook](https://book.cakephp.org/4/en/core-libraries/email.html#configuring-transports).
+For more information on how to configure your application, see the [CakePHP documentation](https://book.cakephp.org/5/en/core-libraries/email.html#configuring-transports).
 
 - [Configuration values](#configuration-values)
   * [Binaries](#binaries)
@@ -26,7 +27,7 @@ Configure::write('DatabaseBackup.connection', 'default');
 ```
 Setting `DatabaseBackup.connection`, you can choose which database connection you want to use.  
 For more information about database connections, please refer to the 
-[Cookbook](http://book.cakephp.org/4/en/orm/database-basics.html#configuration).
+[CakePHP documentation](https://book.cakephp.org/5/en/orm/database-basics.html#configuration).
 
 **`DatabaseBackup.mailSender`**
 ```php
