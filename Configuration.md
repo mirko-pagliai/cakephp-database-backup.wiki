@@ -42,13 +42,6 @@ Configure::write('DatabaseBackup.processTimeout', 60);
 ```
 Setting `DatabaseBackup.processTimeout`, you can choose the general timeout time (in seconds) for commands to be executed in the shell.
 
-**~~`DatabaseBackup.redirectStderrToDevNull`~~**  
-~~_(from 2.1.1 version. Removed as of version 2.9.0)_~~
-```php
-Configure::write('DatabaseBackup.redirectStderrToDevNull', true);
-```
-~~Setting `DatabaseBackup.redirectStderrToDevNull`, you can choose if you want to redirects stderr to `/dev/null`. This suppresses the output of executed commands.~~
-
 **`DatabaseBackup.target`**
 ```php
 Configure::write('DatabaseBackup.target', ROOT . DS . 'backups');
