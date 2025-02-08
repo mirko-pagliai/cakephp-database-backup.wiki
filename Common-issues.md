@@ -2,6 +2,37 @@ Before opening an issue, check this list of common issues.
 
 Also, make sure [you have configured the plugin correctly](https://github.com/mirko-pagliai/cakephp-database-backup/wiki/Configuration).
 
+## Transition from `mysql` and `mysqldump` to `mariadb` and `mariadb-dump`
+
+As reported in [issue #111](https://github.com/mirko-pagliai/cakephp-database-backup/issues/111
+) and already reported in [issue #110](https://github.com/mirko-pagliai/cakephp-database-backup/issues/110
+), the `mysql` and `mysql-dump` binaries have been deprecated and will be replaced with `mariadb` and `mariadb-dump`.
+
+The deprecation and subsequent replacement may vary from operating system to operating system, but as of today (February 8, 2025) the old binaries are generally still present, which simply link to the new ones:
+
+```bash
+$ whereis mysqldump
+mysqldump: /usr/bin/mysqldump /usr/share/man/man1/mysqldump.1.gz
+$ ls -l /usr/bin/mysqldump
+lrwxrwxrwx 1 root root 12 30 nov  2023 /usr/bin/mysqldump -> mariadb-dump
+$ whereis mariadb-dump
+mariadb-dump: /usr/bin/mariadb-dump /usr/share/man/man1/mariadb-dump.1.gz
+$ whereis mysql
+mysql: /usr/bin/mysql /usr/lib/mysql /etc/mysql /usr/share/mysql /usr/share/man/man1/mysql.1.gz
+$ whereis mysql^C
+$ ls -l /usr/bin/mysql
+lrwxrwxrwx 1 root root 7 30 nov  2023 /usr/bin/mysql -> mariadb
+```
+
+This, still today, makes it possible to use any pair of these binaries, without any particular problems. At most, some systems may issue a warning about the deprecation:
+```bash
+ `/usr/bin/mysqldump: Deprecated program name. It will be removed in a future release, use '/usr/bin/mariadb-dump' instead
+```
+
+This warns the user that the binaries have already been deprecated and will be replaced in the future, but export and import still work without problems.
+
+In any case, where possible, the advice is to migrate to the new binaries.
+
 ## `LOCK TABLES` permission
 
 When exporting, an error similar to this occurs:
