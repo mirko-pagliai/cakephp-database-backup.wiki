@@ -59,8 +59,10 @@ Setting `DatabaseBackup.target`, you can use another directory where the plugin 
 The plugin uses several binary files:
 * `bzip2`
 * `gzip`
-* `mysql`
-* `mysqldump`
+* `mariadb` (previously `mysql`)
+* `mariadb-dump` (previously `mysqldump`)
+* `pg_dump`
+* `pg_restore`
 * `sqlite3`
 
 By default, all binaries will be detected automatically.
