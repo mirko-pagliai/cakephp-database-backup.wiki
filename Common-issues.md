@@ -8,7 +8,7 @@ As reported in [issue #111](https://github.com/mirko-pagliai/cakephp-database-ba
 ) and already reported in [issue #110](https://github.com/mirko-pagliai/cakephp-database-backup/issues/110
 ), the `mysql` and `mysql-dump` binaries have been deprecated and will be replaced with `mariadb` and `mariadb-dump`.
 
-The deprecation and subsequent replacement may vary from operating system to operating system, but as of today (February 8, 2025) the old binaries are generally still present, which simply link to the new ones:
+The deprecation and subsequent replacement may vary from operating system to operating system, but as of today (_February 8, 2025_) the old binaries are generally still present, which simply link to the new ones:
 
 ```bash
 $ whereis mysqldump
@@ -31,7 +31,14 @@ This, still today, makes it possible to use any pair of these binaries, without 
 
 This warns the user that the binaries have already been deprecated and will be replaced in the future, but export and import still work without problems.
 
-In any case, where possible, the advice is to migrate to the new binaries.
+Starting from version `2.13.4`, by default `cakephp-database-backup` will first look for the presence of `mariadb` and `mariadb-dump`, then for `mysql` and `mysqldump` as backwards compatibility.
+
+Before this version, except that deprecation should not cause problems, it is possible to solve by [manually setting the executables](https://github.com/mirko-pagliai/cakephp-database-backup/wiki/Configuration#binaries), making sure that they point to `mariadb` and `mariadb-dump`:
+
+```php
+Configure::write('DatabaseBackup.binaries.mysql', '/usr/bin/mariadb');
+Configure::write('DatabaseBackup.binaries.mysqldump', '/usr/bin/mariadb-dump');
+```
 
 ## `LOCK TABLES` permission
 
