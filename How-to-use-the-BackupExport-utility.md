@@ -24,7 +24,7 @@ Example:
 ```php
 $backup = new BackupExport();
 $backup->compression('gzip');
-$backup->send('mymail@example.com');
+$backup->filename('my_custom_name');
 ```
 Note that all these methods are **optional**.  
 See the [methods list](#optional-methods) below.
@@ -34,7 +34,7 @@ Example:
 ```php
 $backup = new BackupExport();
 $backup->compression('gzip');
-$backup->send('mymail@example.com');
+$backup->filename('my_custom_name');
 $filename = $backup->export();
 ```
 Note that the `export()` method returns the path of the backup.  
