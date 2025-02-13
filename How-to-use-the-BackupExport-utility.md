@@ -1,15 +1,12 @@
-
-`DatabaseBackup\Utility\BackupExport` is an utility to export databases.
-
-* [Basic operation](#basic-operation)
-* [Optional methods](#optional-methods)
-   * [compression()](#compression)
-   * [filename()](#filename)
-   * [rotate()](#rotate)
-   * [send()](#send)
-   * [timeout()](#timeout)
-* [Export the database](#export-the-database)
-   * [export()](#export)
+- [Basic operation](#basic-operation)
+- [Optional methods](#optional-methods)
+  * [`compression()`](#-compression---)
+  * [`filename()`](#-filename---)
+  * [`rotate()`](#-rotate---)
+  * [~~`send()`~~](#---send-----)
+  * [`timeout()`](#-timeout---)
+- [Export the database](#export-the-database)
+  * [`export()`](#-export---)
 
 ***
 
@@ -80,11 +77,12 @@ See also [BackupManager::rotate()](https://github.com/mirko-pagliai/cakephp-data
 *int $rotate*  
 Number of backups you want to keep.
 
-## `send()`
+## ~~`send()`~~
+_(deprecated since 2.13.4, removed in 2.14.0)_
 ```php
 send(?string $recipient = null)
 ```
-Sets the recipient's email address to send the backup file via mail.
+~~Sets the recipient's email address to send the backup file via mail.~~
 
 **Parameters for `send()`**  
 *null|string $recipient*  
