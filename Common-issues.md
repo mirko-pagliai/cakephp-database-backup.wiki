@@ -40,6 +40,28 @@ Configure::write('DatabaseBackup.binaries.mysql', '/usr/bin/mariadb');
 Configure::write('DatabaseBackup.binaries.mysqldump', '/usr/bin/mariadb-dump');
 ```
 
+## Errors about certificate verification
+
+When using MariaDB, you may receive an error (related to certificate verification) like this (see [issue #112](https://github.com/mirko-pagliai/cakephp-database-backup/issues/112) and [issue #110](https://github.com/mirko-pagliai/cakephp-database-backup/issues/110)):
+
+```
+mysqldump: Got error: 2026: "TLS/SSL error: Certificate verification failure: The certificate is NOT trusted." when trying to connect`
+```
+
+The problem may be caused by upgrading to MariaDB 11.4 (refer to [this](https://mariadb.com/kb/en/securing-connections-for-client-and-server/#)):
+> Starting from 11.4 MariaDB encrypts the transmitted data between the server and clients by default unless the server and client run on the same host.
+
+So, the error occurs because MariaDB by default wants to use the TLS protocol to transmit data in encrypted form, but at the same time your certificate is not valid.  
+**The advice is to check and fix the configuration of your system.**  
+
+In any case, it is possible to make the plugin ignore this function when exporting databases, as explained [here](https://github.com/mirko-pagliai/cakephp-database-backup/wiki/Configuration#customize-exportimport-commands) and making the export command use the `--skip-ssl` option. So, before the plugin is loaded:
+
+```php
+Configure::write('DatabaseBackup.mysql.export', '{{BINARY}} --defaults-file={{AUTH_FILE}} --skip-ssl {{DB_NAME}}');
+```
+
+However, it is important to note that **this can expose your system to malicious attacks if used incorrectly**.
+
 ## `LOCK TABLES` permission
 
 When exporting, an error similar to this occurs:
