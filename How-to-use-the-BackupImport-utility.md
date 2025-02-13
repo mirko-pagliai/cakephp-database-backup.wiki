@@ -1,6 +1,3 @@
-
-`DatabaseBackup\Utility\BackupImport` is an utility to import databases.
-
 * [Basic operation](#basic-operation)
 * [Methods](#methods)
    * [filename()](#filename)
