@@ -11,19 +11,20 @@ Available Commands:
 - database_backup.send
 ```
 
-* [Commands](#commands)
-   * [delete_all](#delete_all)
-   * [index](#index)
-   * [export](#export)
-   * [import](#import)
-   * [rotate](#rotate)
-   * [send](#send)
+- [Commands](#commands)
+  * [~~`delete_all`~~](#---delete-all---)
+  * [`index`](#-index-)
+  * [`export`](#-export-)
+  * [`import`](#-import-)
+  * [`rotate`](#-rotate-)
+  * [~~`send`~~](#---send---)
 
 ***
 
 # Commands
-## `delete_all`
-Deletes all database backup files.
+## ~~`delete_all`~~
+_(deprecated since 2.13.4, removed in 2.14.0)_
+~~Deletes all database backup files.~~
 
 **Usage:**
 ```
@@ -162,8 +163,9 @@ Deleted backup files: 2
 
 ***
 
-## `send`
-Sends a backup file via email.
+## ~~`send`~~
+_(deprecated since 2.13.4, removed in 2.14.0)_
+~~Sends a backup file via email.~~
 
 **Usage:**
 ```
