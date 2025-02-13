@@ -7,13 +7,19 @@ If you want to send backup files by email, remember to set up your application c
 For more information on how to configure your application, see the [CakePHP documentation](https://book.cakephp.org/5/en/core-libraries/email.html#configuring-transports).
 
 - [Configuration values](#configuration-values)
+    + [`DatabaseBackup.chmod`](#-databasebackupchmod-)
+    + [`DatabaseBackup.connection`](#-databasebackupconnection-)
+    + [~~`DatabaseBackup.mailSender`~~](#---databasebackupmailsender---)
+    + [`DatabaseBackup.processTimeout`](#-databasebackupprocesstimeout-)
+    + [`DatabaseBackup.target`](#-databasebackuptarget-)
   * [Binaries](#binaries)
-  * [Customize export/import commands](#customize-exportimport-commands)
+  * [Customize export/import commands](#customize-export-import-commands)
 
 ***
 
 # Configuration values
-**`DatabaseBackup.chmod`**
+
+### `DatabaseBackup.chmod`
 ```php
 Configure::write('DatabaseBackup.chmod', 0664);
 ```    
@@ -21,7 +27,7 @@ Setting `DatabaseBackup.chmod`, you can choose the permissions that will be appl
 Note that you must set an octal value. For more information, please refer to the [PHP manual](http://php.net/manual/en/function.chmod.php).  
 Note that this works only on Unix systems.
 
-**`DatabaseBackup.connection`**
+### `DatabaseBackup.connection`
 ```php
 Configure::write('DatabaseBackup.connection', 'default');
 ```
@@ -29,20 +35,21 @@ Setting `DatabaseBackup.connection`, you can choose which database connection yo
 For more information about database connections, please refer to the 
 [CakePHP documentation](https://book.cakephp.org/5/en/orm/database-basics.html#configuration).
 
-**`DatabaseBackup.mailSender`**
+### ~~`DatabaseBackup.mailSender`~~
+_(deprecated since 2.13.4, removed in 2.14.0)_
 ```php
 Configure::write('DatabaseBackup.mailSender', 'sender@example.it');
 ```
-Setting `DatabaseBackup.mailSender`, you can choose the email address that will be the sender when you send the backup files via email.
+~~Setting `DatabaseBackup.mailSender`, you can choose the email address that will be the sender when you send the backup files via email.~~
 
-**`DatabaseBackup.processTimeout`**
+### `DatabaseBackup.processTimeout`
 _(from 2.12.0 version)_
 ```php
 Configure::write('DatabaseBackup.processTimeout', 60);
 ```
 Setting `DatabaseBackup.processTimeout`, you can choose the general timeout time (in seconds) for commands to be executed in the shell.
 
-**`DatabaseBackup.target`**
+### `DatabaseBackup.target`
 ```php
 Configure::write('DatabaseBackup.target', ROOT . DS . 'backups');
 ```    
@@ -66,10 +73,12 @@ Just an example for UNIX:
 Configure::write('DatabaseBackup.binaries.bzip2', '/full/path/to/bzip2');
 ```
 And an example for Windows:
+
 ```php
 Configure::write('DatabaseBackup.binaries.mysql', 'C:\\xampp\\mysql\\bin\\mysql.exe');
 Configure::write('DatabaseBackup.binaries.mysqldump', 'C:\\xampp\\mysql\\bin\\mysqldump.exe');
 ```
+
 The same applies to all other binaries, just change the binary name shown in the example.
 
 ## Customize export/import commands
