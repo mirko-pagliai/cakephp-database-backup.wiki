@@ -1,17 +1,14 @@
-`DatabaseBackup\Utility\BackupManager` is an utility to manage database backups.
-
-**Note**: since _1.1.0_ version, all methods belonging to the `BackupManager` class are no longer static.
-
-* [Methods](#methods)
-   * [delete()](#delete)
-   * [deleteAll()](#deleteAll)
-   * [index()](#index)
-   * [rotate()](#rotate)
-   * [send()](#send)
+- [Methods](#methods)
+  * [`delete()`](#-delete---)
+  * [`deleteAll()`](#-deleteall---)
+  * [`index()`](#-index---)
+  * [`rotate()`](#-rotate---)
+  * [~~`send()`~~](#---send-----)
 
 ***
 
 # Methods
+
 ## `delete()`
 ```php
 delete(string $filename)
@@ -85,11 +82,12 @@ Number of backups that you want to keep
 
 ***
 
-## `send()`
+## ~~`send()`~~
+_(deprecated since 2.13.4, removed in 2.14.0)_
 ```php
 send(string $filename, string $to)
 ```
-It sends a backup file via email.
+~~It sends a backup file via email.~~
 
 **Parameters for `send()`**  
 *string $filename*  
