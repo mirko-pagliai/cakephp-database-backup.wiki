@@ -163,6 +163,14 @@ class RotateBackupCommand extends Command
 }
 ```
 
+Again, let's understand what this command does.
+
+With the variable `$limit` we set the limit beyond which to delete backups and copies. In the example case beyond a month, but it can be changed as needed. It is important that at the end it is a value supported by `strtotime()` (for this reason we start with an instance of `Date` and conclude with the `toDateString()` method).
+
+Then the two directories we are interested in are retrieved, `$target` and `$copyDirTarget`.
+
+So thanks to the [Finder component](https://symfony.com/doc/current/components/finder.html) we recover all the files contained in those directories and which have a date prior to `$limit`.
+
 Let's try running this command:
 
 ```bash
