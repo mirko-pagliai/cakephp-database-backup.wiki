@@ -64,9 +64,7 @@ class ExportBackupCommand extends Command
 
         $io->verbose('Created `' . basename($backup) . '` backup file');
 
-        /**
-         * @var string $copyDirTarget
-         */
+        /** @var string $copyDirTarget */
         $copyDirTarget = Configure::readOrFail('DatabaseBackup.copyDirTarget');
 
         $Filesystem = new Filesystem();
@@ -137,9 +135,7 @@ class RotateBackupCommand extends Command
         /** @var string $target */
         $target = Configure::readOrFail('DatabaseBackup.target');
 
-        /**
-         * @var string $copyDirTarget
-         */
+        /** @var string $copyDirTarget */
         $copyDirTarget = Configure::readOrFail('DatabaseBackup.copyDirTarget');
 
         /**
