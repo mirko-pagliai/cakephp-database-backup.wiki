@@ -64,11 +64,14 @@ class ExportBackupCommand extends Command
 
         $io->verbose('Created `' . basename($backup) . '` backup file');
 
-        $copyDirTarget = rtrim(Configure::readOrFail('DatabaseBackup.copyDirTarget'), DS);
+        /**
+         * @var string $copyDirTarget
+         */
+        $copyDirTarget = Configure::readOrFail('DatabaseBackup.copyDirTarget');
 
         $Filesystem = new Filesystem();
         try {
-            $Filesystem->copy($backup, $copyDirTarget . DS . basename($backup));
+            $Filesystem->copy($backup, rtrim($copyDirTarget, DS) . DS . basename($backup));
         } catch (Exception $e) {
             $io->abort('File copy failed with message: "' . $e->getMessage() . '"');
         }
