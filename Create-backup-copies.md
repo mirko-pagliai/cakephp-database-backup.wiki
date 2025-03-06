@@ -21,7 +21,10 @@ Configure::write('DatabaseBackup.copyDirTarget', 'ftp://username:password@exampl
 ```
 It can also be the path of a simple directory (for example an external disk), but if it contains the authentication data to an FTP server as plain text (as in my case), **it is best to set this configuration in a safe place**.
 
-```src/Command/ExportBackupCommand.php```:
+## ExportBackupCommand
+
+Let's see the `src/Command/ExportBackupCommand.php` file:
+
 ```php
 <?php
 declare(strict_types=1);
@@ -40,7 +43,7 @@ use Symfony\Component\Filesystem\Filesystem;
 /**
  * ExportBackupCommand.
  *
- * Export a database backup and create a copy of it.
+ * Exports a database backup and creates a copy.
  */
 class ExportBackupCommand extends Command
 {
@@ -61,7 +64,6 @@ class ExportBackupCommand extends Command
 
         $io->verbose('Created `' . basename($backup) . '` backup file');
 
-        /** @see config/climat.php */
         $copyDirTarget = rtrim(Configure::readOrFail('DatabaseBackup.copyDirTarget'), DS);
 
         $Filesystem = new Filesystem();
@@ -75,3 +77,20 @@ class ExportBackupCommand extends Command
     }
 }
 ```
+
+Now let's understand what this command does.
+
+First of all it exports a database backup using the `BackupExport` utility ([as explained here](https://github.com/mirko-pagliai/cakephp-database-backup/wiki/How-to-use-the-BackupExport-utility)), setting only the compression I want.  
+This will export the backup to the `backups/` directory of my own app by default.  
+Thanks to the `try`/`catch` block, I can catch any exceptions during the backup export, properly stop the command and report the eventual error in the console.
+
+Let's try running this command:
+```bash
+$ bin/cake export_backup -v
+Created `backup_myapp_20250306165116.sql.gz` backup file
+File `backup_myapp_20250306165116.sql.gz` copied to `ftp://xxx:yyy@zzz:21/home/backup`
+```
+
+It works as desired and with the `-v` (`--verbose`) option I can get some useful output.
+
+As mentioned, in my specific case this command will be executed 5 times a day, thus creating 5 backups and 5 copies.
