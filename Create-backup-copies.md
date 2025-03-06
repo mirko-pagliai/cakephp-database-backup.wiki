@@ -168,16 +168,17 @@ class RotateBackupCommand extends Command
 ```
 
 Let's try running this command:
+
 ```bash
 $ bin/cake rotate_backup -v
-Removed `/var/www/html/myapp/backups/backup_myapp_20250206130001.sql.gz` backup file
-Removed `/var/www/html/myapp/backups/backup_myapp_20250206160001.sql.gz` backup file
-Removed `/var/www/html/myapp/backups/backup_myapp_20250206080001.sql.gz` backup file
-Removed `/var/www/html/myapp/backups/backup_myapp_20250206220001.sql.gz` backup file
-Removed `/var/www/html/myapp/backups/backup_myapp_20250206100001.sql.gz` backup file
-Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250206080001.sql.gz` backup file
-Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250206100001.sql.gz` backup file
-Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250206130001.sql.gz` backup file
-Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250206160001.sql.gz` backup file
-Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250206220001.sql.gz` backup file
+Removed `/var/www/html/myapp/backups/backup_myapp_20250205130001.sql.gz` backup file
+Removed `/var/www/html/myapp/backups/backup_myapp_20250205160001.sql.gz` backup file
+Removed `/var/www/html/myapp/backups/backup_myapp_20250205080001.sql.gz` backup file
+Removed `/var/www/html/myapp/backups/backup_myapp_20250205220001.sql.gz` backup file
+Removed `/var/www/html/myapp/backups/backup_myapp_20250205100001.sql.gz` backup file
+Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250205080001.sql.gz` backup file
+Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250205100001.sql.gz` backup file
+Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250205130001.sql.gz` backup file
+Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250205160001.sql.gz` backup file
+Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250205220001.sql.gz` backup file
 ```
