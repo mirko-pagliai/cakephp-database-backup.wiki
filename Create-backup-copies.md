@@ -131,6 +131,9 @@ class RotateBackupCommand extends Command
          */
         $limit = Date::today()->subMonths(1)->toDateString();
 
+        /** @var string $target */
+        $target = Configure::readOrFail('DatabaseBackup.target');
+
         /**
          * @var string $copyDirTarget
          */
@@ -142,8 +145,7 @@ class RotateBackupCommand extends Command
         $Finder = new Finder();
         $Finder
             ->files()
-            ->in(Configure::readOrFail('DatabaseBackup.target'))
-            ->in($copyDirTarget)
+            ->in([$target, $copyDirTarget])
             /** @see https://symfony.com/doc/current/components/finder.html#file-date */
             ->date('< ' . $limit);
 
