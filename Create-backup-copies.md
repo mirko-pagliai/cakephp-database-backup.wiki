@@ -20,3 +20,58 @@ It will also use the `DatabaseBackup.copyDirTarget` configuration, which must be
 Configure::write('DatabaseBackup.copyDirTarget', 'ftp://username:password@example.com:21/my/target/copy/dir');
 ```
 It can also be the path of a simple directory (for example an external disk), but if it contains the authentication data to an FTP server as plain text (as in my case), **it is best to set this configuration in a safe place**.
+
+```src/Command/ExportBackupCommand.php```:
+```php
+<?php
+declare(strict_types=1);
+
+namespace App\Command;
+
+use Cake\Command\Command;
+use Cake\Console\Arguments;
+use Cake\Console\ConsoleIo;
+use Cake\Core\Configure;
+use Cake\I18n\DateTime;
+use DatabaseBackup\Utility\BackupExport;
+use Exception;
+use Symfony\Component\Filesystem\Filesystem;
+
+/**
+ * ExportBackupCommand.
+ *
+ * Export a database backup and create a copy of it.
+ */
+class ExportBackupCommand extends Command
+{
+    /**
+     * @inheritDoc
+     */
+    public function execute(Arguments $args, ConsoleIo $io): void
+    {
+        $BackupExport = new BackupExport();
+        try {
+            /** @var string $backup */
+            $backup = $BackupExport
+                ->compression('gzip')
+                ->export();
+        } catch (Exception $e) {
+            $io->abort('`BackupExport` failed with message: "' . $e->getMessage() . '"');
+        }
+
+        $io->verbose('Created `' . basename($backup) . '` backup file');
+
+        /** @see config/climat.php */
+        $copyDirTarget = rtrim(Configure::readOrFail('DatabaseBackup.copyDirTarget'), DS);
+
+        $Filesystem = new Filesystem();
+        try {
+            $Filesystem->copy($backup, $copyDirTarget . DS . basename($backup));
+        } catch (Exception $e) {
+            $io->abort('File copy failed with message: "' . $e->getMessage() . '"');
+        }
+
+        $io->verbose('File `' . basename($backup) . '` copied to `' . $copyDirTarget . '`');
+    }
+}
+```
