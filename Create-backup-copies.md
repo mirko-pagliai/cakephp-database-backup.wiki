@@ -94,3 +94,70 @@ File `backup_myapp_20250306165116.sql.gz` copied to `ftp://username:password@exa
 It works as desired and with the `-v` (`--verbose`) option I can get some useful output.
 
 As mentioned, in my specific case this command will be executed 5 times a day, thus creating 5 backups and 5 copies.
+
+## RotateBackupCommand
+
+Let's see the `src/Command/RotateBackupCommand.php` file:
+
+```php
+
+declare(strict_types=1);
+
+namespace App\Command;
+
+use Cake\Command\Command;
+use Cake\Console\Arguments;
+use Cake\Console\ConsoleIo;
+use Cake\Core\Configure;
+use Cake\I18n\Date;
+use Exception;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Finder\Finder;
+
+/**
+ * RotateBackupCommand.
+ *
+ * Rotates database backups and copies of them.
+ */
+class RotateBackupCommand extends Command
+{
+    /**
+     * @inheritDoc
+     */
+    public function execute(Arguments $args, ConsoleIo $io): void
+    {
+        /**
+         * Sets a limit to 1 months ago
+         */
+        $limit = Date::today()->subMonths(1)->toDateString();
+
+        /**
+         * @var string $copyDirTarget
+         */
+        $copyDirTarget = Configure::readOrFail('DatabaseBackup.copyDirTarget');
+
+        /**
+         * It searches for all files older than `$limit`
+         */
+        $Finder = new Finder();
+        $Finder
+            ->files()
+            ->in(Configure::readOrFail('DatabaseBackup.target'))
+            ->in($copyDirTarget)
+            /** @see https://symfony.com/doc/current/components/finder.html#file-date */
+            ->date('< ' . $limit);
+
+        $Filesystem = new Filesystem();
+
+        foreach ($Finder as $File) {
+            try {
+                $Filesystem->remove($File->getPathname());
+            } catch (Exception $e) {
+                $io->abort('File deletion failed with message: "' . $e->getMessage() . '"');
+            }
+
+            $io->verbose('Removed `' . $File->getPathname() . '` backup file');
+        }
+    }
+}
+```
