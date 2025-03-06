@@ -88,7 +88,7 @@ Let's try running this command:
 ```bash
 $ bin/cake export_backup -v
 Created `backup_myapp_20250306165116.sql.gz` backup file
-File `backup_myapp_20250306165116.sql.gz` copied to `ftp://xxx:yyy@zzz:21/home/backup`
+File `backup_myapp_20250306165116.sql.gz` copied to `ftp://username:password@example.com:21/my/target/copy/dir`
 ```
 
 It works as desired and with the `-v` (`--verbose`) option I can get some useful output.
