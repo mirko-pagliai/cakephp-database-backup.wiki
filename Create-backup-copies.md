@@ -165,11 +165,14 @@ class RotateBackupCommand extends Command
 
 Again, let's understand what this command does.
 
-With the variable `$limit` we set the limit beyond which to delete backups and copies. In the example case beyond a month, but it can be changed as needed. It is important that at the end it is a value supported by `strtotime()` (for this reason we start with an instance of `Date` and conclude with the `toDateString()` method).
+With the `$limit` variable, we set the limit beyond which to delete backups and copies. In this example, the limit is set to one month ago, but it can be changed as needed. It is important that at the end the `$limit` is a value supported by `strtotime()` (for this reason we start with an instance of `Date` and conclude with the `toDateString()` method).
 
-Then the two directories we are interested in are retrieved, `$target` and `$copyDirTarget`.
+Then the two directories we are interested in are set, `$target` and `$copyDirTarget`.
 
-So thanks to the [Finder component](https://symfony.com/doc/current/components/finder.html) we recover all the files contained in those directories and which have a date prior to `$limit`.
+So thanks to the [Finder component](https://symfony.com/doc/current/components/finder.html) we recover all the files contained in those directories and which have a date prior to `$limit`.  
+Here it is sufficient to get all the files contained in the two directories and then filter them by date as explained, but for more complex cases it is possible to use many other methods that allow you to filter by name, path, size, depth, etc. (refer to the documentation).
+
+Then the resulting files are iterated and deleted once, always through a `try`/`catch` block that allows exceptions to be handled.
 
 Let's try running this command:
 
@@ -186,3 +189,5 @@ Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_
 Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250205160001.sql.gz` backup file
 Removed `ftp://username:password@example.com:21/my/target/copy/dir/backup_myapp_20250205220001.sql.gz` backup file
 ```
+
+This also produces the desired result, deleting all files from the thirty-first day (which here were the only ones to exceed the imposed limit).
