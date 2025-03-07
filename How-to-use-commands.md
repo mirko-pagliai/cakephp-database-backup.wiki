@@ -16,7 +16,7 @@ Available Commands:
   * [`index`](#-index-)
   * [`export`](#-export-)
   * [`import`](#-import-)
-  * [`rotate`](#-rotate-)
+  * [~~`rotate`~~](#-rotate-)
   * [~~`send`~~](#---send---)
 
 ***
@@ -130,8 +130,9 @@ Backup `backups/backup_mydb_20161113165059.sql.gz` has been imported
 
 ***
 
-## `rotate`
-Rotates backups.
+## ~~`rotate`~~
+_(deprecated since 2.13.5, removed in 2.14.0)_
+~~Rotates backups.~~
 
 **Usage:**
 ```
