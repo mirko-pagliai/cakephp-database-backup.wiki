@@ -1,13 +1,13 @@
 As we should know, it is never enough to just create a local backup (as this plugin does).  
-Instead, **it is necessary to also create a copy of the backup, to be stored elsewhere** (for example an external disk) or better if remotely (another machine or an external server).
+Instead, **it is necessary to also create a copy of the backup, to be stored elsewhere**.
 
-Since the PHP functions for the filesystem also work perfectly with the ftp protocol, this guide is also valid for creating the copy on another directory or better on a remote ftp server.
+Since the PHP functions for the filesystem also work perfectly with the ftp protocol, this guide is also valid for creating the copy on another directory (for example an external disk) or better on another machine or an external server (like a ftp server).
 
 We will integrate two commands into our app:
-1) one that takes care of exporting the backup and making a copy of it on a remote ftp server;
-2) one that takes care of rotating both the backups on the same machine and the copies store in the remote server.
+1) `ExportBackupCommand`, which will be responsible for exporting the backup and making a copy of it on a remote ftp server;
+2) `RotateBackupCommand`, which will be responsible for rotating both the backups on the same machine and the copies stored remotely.
 
-In both cases, therefore, we will not use commands directly provided by the plugin, but as mentioned we will implement our own, more effective and customizable according to needs.
+In both cases, therefore, we will not use commands directly provided by the plugin, but as mentioned we will implement our own, more effective and customizable, according to our needs.
 The second command is essential to maintain only a limited number of backups and copies.
 
 In my specific case, I perform 5 backups per day of the same database.
