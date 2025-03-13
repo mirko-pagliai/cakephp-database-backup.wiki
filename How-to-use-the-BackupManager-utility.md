@@ -1,6 +1,6 @@
 - [Methods](#methods)
-  * [`delete()`](#-delete---)
-  * [`deleteAll()`](#-deleteall---)
+  * [~~`delete()`~~](#-delete---)
+  * [~~`deleteAll()`~~](#-deleteall---)
   * [`index()`](#-index---)
   * [`rotate()`](#-rotate---)
   * [~~`send()`~~](#---send-----)
@@ -9,11 +9,12 @@
 
 # Methods
 
-## `delete()`
+## ~~`delete()`~~
+_(deprecated since 2.13.5, removed in 2.14.0)_
 ```php
 delete(string $filename)
 ```
-It deletes a backup file.
+~~It deletes a backup file.~~
 
 **Parameters for `delete()`**  
 *string $filename*  
@@ -21,11 +22,12 @@ Filename of the backup that you want to delete. The path can be relative to the 
 
 ***
 
-## `deleteAll()`
+## ~~`deleteAll()`~~
+_(deprecated since 2.13.5, removed in 2.14.0)_
 ```php
 deleteAll()
 ```
-It deletes all backup files.
+~~It deletes all backup files.~~
 
 ***
 
