@@ -36,6 +36,7 @@ use Cake\Console\Arguments;
 use Cake\Console\ConsoleIo;
 use Cake\Core\Configure;
 use Cake\I18n\DateTime;
+use DatabaseBackup\Compression;
 use DatabaseBackup\Utility\BackupExport;
 use Exception;
 use Symfony\Component\Filesystem\Filesystem;
@@ -56,7 +57,7 @@ class ExportBackupCommand extends Command
         try {
             /** @var string $backup */
             $backup = $BackupExport
-                ->compression('gzip')
+                ->compression(Compression::Gzip)
                 ->export();
         } catch (Exception $e) {
             $io->abort('`BackupExport` failed with message: "' . $e->getMessage() . '"');
@@ -66,15 +67,16 @@ class ExportBackupCommand extends Command
 
         /** @var string $copyDirTarget */
         $copyDirTarget = Configure::readOrFail('DatabaseBackup.copyDirTarget');
+        $targetCopy = rtrim($copyDirTarget, DS) . DS . basename($backup);
 
         $Filesystem = new Filesystem();
         try {
-            $Filesystem->copy($backup, rtrim($copyDirTarget, DS) . DS . basename($backup));
+            $Filesystem->copy($backup, $targetCopy);
         } catch (Exception $e) {
             $io->abort('File copy failed with message: "' . $e->getMessage() . '"');
         }
 
-        $io->verbose('File `' . basename($backup) . '` copied to `' . $copyDirTarget . '`');
+        $io->verbose('File `' . basename($backup) . '` copied to `' . $targetCopy . '`');
     }
 }
 ```
